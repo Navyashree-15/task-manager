@@ -1,0 +1,36 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard-wrapper">
+  <div class="container">
+
+    <div class="dashboard-header">
+      <h3>Dashboard</h3>
+      <p>Overview of your task management system</p>
+    </div>
+
+    <div class="stats-row">
+
+      <div class="stat-card card-total">
+        <h5>Total Tasks</h5>
+        <h2>{{ total }}</h2>
+      </div>
+
+      <div class="stat-card card-todo">
+        <h5>Pending</h5>
+        <h2>{{ todo }}</h2>
+      </div>
+
+      <div class="stat-card card-progress">
+        <h5>In Progress</h5>
+        <h2>{{ progress }}</h2>
+      </div>
+
+      <div class="stat-card card-done">
+        <h5>Completed</h5>
+        <h2>{{ completed }}</h2>
+      </div>
+
+    </div>
+
+  </div>
+</div>

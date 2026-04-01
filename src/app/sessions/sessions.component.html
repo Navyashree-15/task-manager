@@ -1,0 +1,41 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="page-title">Sessions</h4>
+  </div>
+
+  <div class="table-card">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Username</th>
+          <th>Login Time</th>
+          <th>Logout Time</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let session of sessions; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ session.userName }}</td>
+          <td>{{ session.loginTime | date: 'dd-MM-yyyy hh:mm:ss a' }}</td>
+          <td>{{ session.logoutTime ? (session.logoutTime | date: 'dd-MM-yyyy hh:mm:ss a') : '—' }}</td>
+          <td>
+            <span class="status-badge"
+              [class.status-active]="!session.logoutTime"
+              [class.status-inactive]="session.logoutTime">
+              {{ session.logoutTime ? 'Logged Out' : 'Active' }}
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="sessions.length === 0">
+          <td colspan="5" class="text-center">No sessions found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

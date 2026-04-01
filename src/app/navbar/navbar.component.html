@@ -1,0 +1,32 @@
+<nav class="navbar">
+  <div class="navbar-container">
+
+    <a class="navbar-brand">📋 Task <span>Manager</span></a>
+
+    <div class="navbar-links">
+      <a routerLink="/dashboard" routerLinkActive="active"
+        (click)="navigate('/dashboard')">Dashboard</a>
+
+        <a routerLink="/users" routerLinkActive="active"
+        (click)="navigate('/users')"
+        *ngIf="isAdmin">Manage Users</a>
+
+      <a routerLink="/tasks" routerLinkActive="active"
+        (click)="navigate('/tasks')">Tasks</a>
+
+      <a routerLink="/projects" routerLinkActive="active"
+        (click)="navigate('/projects')"
+        *ngIf="isAdmin || isManager">Projects</a>
+
+      <a routerLink="/sessions" routerLinkActive="active"
+        (click)="navigate('/sessions')"
+        *ngIf="isAdmin">Sessions</a>
+    </div>
+
+    <div class="navbar-right">
+      <span class="user-info">👤 <span>{{ userName }}</span></span>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+
+  </div>
+</nav>

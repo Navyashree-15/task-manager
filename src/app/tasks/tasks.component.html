@@ -1,0 +1,157 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="page-title">Tasks</h4>
+    <button class="btn btn-add" (click)="toggleForm()">
+      + Add Task
+    </button>
+  </div>
+
+  <div class="overlay" *ngIf="showForm" (click)="closeDialog($event)">
+    <div class="dialog-box">
+
+      <div class="dialog-header">
+        <h5>{{ editMode ? 'Edit Task' : 'Add New Task' }}</h5>
+        <button class="close-btn" (click)="toggleForm()">✖</button>
+      </div>
+
+      <div class="dialog-body">
+
+        <div class="field-group">
+          <label>Task Title <span class="required">*</span></label>
+          <input type="text" class="dialog-input"
+            [class.input-error]="errors.title"
+            placeholder="Enter task title"
+            [(ngModel)]="form.title"
+            (ngModelChange)="clearError('title')"
+            [disabled]="editMode && !isAdmin && !isManager">
+          <span class="error-msg" *ngIf="errors.title">{{ errors.title }}</span>
+        </div>
+        <div class="field-group">
+  <label>Description</label>
+  <textarea class="dialog-input dialog-textarea"
+    placeholder="Enter task description"
+    [(ngModel)]="form.taskDescription"
+    [disabled]="editMode && !isAdmin && !isManager"></textarea>
+</div>
+
+        <div class="row-group">
+          <div class="field-group">
+            <label>Status <span class="required">*</span></label>
+            <select class="dialog-input"
+              [class.input-error]="errors.status"
+              [(ngModel)]="form.status"
+              (ngModelChange)="clearError('status')">
+              <option value="">Select Status</option>
+              <option value="PENDING">Pending</option>
+              <option value="IN_PROGRESS">In Progress</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+            <span class="error-msg" *ngIf="errors.status">{{ errors.status }}</span>
+          </div>
+
+          <div class="field-group">
+            <label>Priority <span class="required">*</span></label>
+            <select class="dialog-input"
+              [class.input-error]="errors.priority"
+              [(ngModel)]="form.priority"
+              (ngModelChange)="clearError('priority')"
+              [disabled]="editMode && !isAdmin && !isManager">
+              <option value="">Select Priority</option>
+              <option value="LOW">Low</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HIGH">High</option>
+            </select>
+            <span class="error-msg" *ngIf="errors.priority">{{ errors.priority }}</span>
+          </div>
+        </div>
+
+        <div class="field-group"
+  *ngIf="isAdmin || isManager">
+          <label>Assign To <span class="required">*</span></label>
+          <select class="dialog-input"
+            [class.input-error]="errors.userId"
+            [(ngModel)]="form.userId"
+            (ngModelChange)="clearError('userId')">
+            <option value="">Select User</option>
+            <option *ngFor="let user of users" [value]="user.userId">
+              {{ user.userName }}
+            </option>
+          </select>
+          <span class="error-msg" *ngIf="errors.userId">{{ errors.userId }}</span>
+        </div>
+
+        <div class="field-group">
+          <label>Project</label>
+          <select class="dialog-input" [(ngModel)]="form.projectId"
+            [disabled]="editMode && !isAdmin && !isManager">
+            <option value="">Select Project</option>
+            <option *ngFor="let project of projects" [value]="project.projectId">
+              {{ project.projectName }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="dialog-footer">
+        <button class="btn-cancel" (click)="toggleForm()">Cancel</button>
+        <button class="btn-confirm" (click)="save()">
+          {{ editMode ? 'Update' : 'Add Task' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Priority</th>
+          <th *ngIf="isAdmin || isManager">Assigned To</th>
+          <th>Project</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let task of tasks; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ task.title }}</td>
+          <td>
+            <span class="status-badge"
+              [class.status-pending]="task.status === 'PENDING'"
+              [class.status-progress]="task.status === 'IN_PROGRESS'"
+              [class.status-done]="task.status === 'COMPLETED'">
+              {{ task.status }}
+            </span>
+          </td>
+          <td>
+            <span class="priority-badge"
+              [class.priority-low]="task.priority === 'LOW'"
+              [class.priority-medium]="task.priority === 'MEDIUM'"
+              [class.priority-high]="task.priority === 'HIGH'">
+              {{ task.priority }}
+            </span>
+          </td>
+          <td *ngIf="isAdmin || isManager">{{ task.user?.userName }}</td>
+          <td>{{ task.project?.projectName }}</td>
+          <td>
+            <button class="btn btn-edit me-2" (click)="edit(task)">✏️</button>
+            <button class="btn btn-delete" (click)="delete(task.taskId)"
+              *ngIf="isAdmin || isManager">🗑</button>
+          </td>
+        </tr>
+        <tr *ngIf="tasks.length === 0">
+          <td colspan="7" class="text-center">No tasks found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
